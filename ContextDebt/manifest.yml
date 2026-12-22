@@ -1,0 +1,24 @@
+modules:
+  jira:adminPage:
+    - key: contextdebt-hello-world-admin-page
+      resource: main
+      resolver:
+        function: resolver
+      title: ContextDebt
+  function:
+    - key: resolver
+      handler: index.handler
+resources:
+  - key: main
+    path: static/hello-world/build
+app:
+  runtime:
+    name: nodejs26.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/715437c2-a648-4257-a0d2-2d3e7d2db3fc
+permissions:
+  scopes:
+    - storage:app
+    - read:jira-work
+    - read:jira-user
